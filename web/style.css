@@ -106,16 +106,22 @@ h3 { font-weight: 500; }
 .sub a { color: var(--a2); }
 .sub code { color: var(--a2); font-size: .88em; }
 
-/* letters */
+/* letters: each letter keeps CRISP's own colour (--c on the card: purple, blue, green, orange, yellow) */
 .letters { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
-.letter { isolation: isolate; background: rgb(255 255 255 / .025); border: 1px solid var(--line); border-radius: 20px; padding: 24px 22px 22px; position: relative; overflow: hidden; display: flex; flex-direction: column; }
-.letter .big { position: absolute; right: 14px; top: -14px; font: 500 128px/1 var(--sans); letter-spacing: -.06em; color: var(--a2); opacity: .07; pointer-events: none; }
-.letter svg { width: 32px; height: 32px; color: var(--a2); position: relative; }
-.letter h3 { position: relative; margin: 18px 0 8px; font: 500 24px/1.2 var(--sans); letter-spacing: -.02em; }
-.letter h3 em { font-style: normal; color: var(--a2); }
+.letter { --c: var(--a2); isolation: isolate; position: relative; overflow: hidden; display: flex; flex-direction: column; padding: 26px 22px 22px;
+  border: 1px solid color-mix(in oklab, var(--c) 22%, var(--line)); border-radius: 20px;
+  background: radial-gradient(120% 70% at 100% 0%, color-mix(in oklab, var(--c) 16%, transparent), transparent 60%), var(--ink);
+  transition: border-color .25s var(--ease), transform .25s var(--ease); }
+.letter::before { content: ""; position: absolute; inset: 0 0 auto; height: 2px; background: linear-gradient(90deg, var(--c), transparent 80%); }
+.letter:hover { border-color: color-mix(in oklab, var(--c) 55%, transparent); transform: translateY(-2px); }
+.letter .big { position: absolute; right: 12px; top: -16px; font: 600 132px/1 var(--sans); letter-spacing: -.06em; color: var(--c); opacity: .16; pointer-events: none; }
+.letter svg { width: 38px; height: 38px; color: var(--c); position: relative; filter: drop-shadow(0 0 12px color-mix(in oklab, var(--c) 45%, transparent)); }
+.letter h3 { position: relative; margin: 18px 0 8px; font: 600 24px/1.2 var(--sans); letter-spacing: -.02em; }
+.letter h3 em { font-style: normal; color: var(--c); }
 .letter p { position: relative; margin: 0 0 18px; color: var(--muted); font-size: 15.5px; line-height: 1.5; }
-.letter .rule { margin-top: auto; font: 400 12.5px/1.4 var(--mono); color: var(--fg); background: var(--ink); border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px; position: relative; }
-.letter .rule::before { content: "› "; color: var(--a2); }
+.letter .rule { margin-top: auto; font: 500 12.5px/1.4 var(--mono); color: var(--fg); position: relative; border-radius: 10px; padding: 9px 11px;
+  background: color-mix(in oklab, var(--c) 10%, #07051a); border: 1px solid color-mix(in oklab, var(--c) 30%, transparent); }
+.letter .rule::before { content: "› "; color: var(--c); }
 
 /* rules */
 .rules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; border-bottom: 1px solid var(--line); }

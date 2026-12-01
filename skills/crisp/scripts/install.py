@@ -24,7 +24,7 @@ LEVELS = {"crisp": "crisp.md", "minimal": "crisp-minimal.md", "full": "crisp-ful
 COMMAND = pathlib.Path(".claude") / "commands" / "crisp.md"
 
 
-PROTOCOL_URL = "https://github.com/andreiverdes/crisp/blob/main/skills/crisp/SKILL.md"
+PROTOCOL_URL = "https://github.com/horizon-loop/crisp/blob/main/skills/crisp/SKILL.md"
 
 
 def block(level: str) -> str:

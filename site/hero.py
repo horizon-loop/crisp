@@ -93,7 +93,7 @@ for theme in ("dark", "light"):
     open(os.path.join(out, name), "w").write(svg)
     skill = os.path.join(ROOT, "skills", "crisp", "SKILL.md")
     sk = open(skill).read()
-    sk = re.sub(rf"raw\.githubusercontent\.com/andreiverdes/crisp/main/web/hero-{theme}(-[0-9a-f]{{8}})?\.svg",
-                f"raw.githubusercontent.com/andreiverdes/crisp/main/web/{name}", sk)
+    sk = re.sub(rf"raw\.githubusercontent\.com/horizon-loop/crisp/main/web/hero-{theme}(-[0-9a-f]{{8}})?\.svg",
+                f"raw.githubusercontent.com/horizon-loop/crisp/main/web/{name}", sk)
     open(skill, "w").write(sk)
     print(name, len(svg), "bytes; SKILL.md updated (README uses web/github-banner.png)")

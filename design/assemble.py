@@ -51,8 +51,8 @@ def sync_skill_refs():
     ap = rules[i:j].rstrip().replace("## 18. Anti-patterns", "# CRISP anti-patterns", 1)
     ex = (PARTS / "20-examples.md").read_text().rstrip().replace("## 20. Before/after examples", "# CRISP before/after examples", 1)
     ref = ROOT / "skills" / "crisp" / "reference"
-    (ref / "anti-patterns.md").write_text(ap + "\n\nFull protocol: https://github.com/andreiverdes/crisp/blob/main/CRISP.md\n")
-    (ref / "examples.md").write_text(ex + "\n\nFull protocol: https://github.com/andreiverdes/crisp/blob/main/CRISP.md\n")
+    (ref / "anti-patterns.md").write_text(ap + "\n\nFull protocol: https://github.com/horizon-loop/crisp/blob/main/CRISP.md\n")
+    (ref / "examples.md").write_text(ex + "\n\nFull protocol: https://github.com/horizon-loop/crisp/blob/main/CRISP.md\n")
     print("synced skills/crisp/reference/")
 
 

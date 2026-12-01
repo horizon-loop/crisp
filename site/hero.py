@@ -1,97 +1,147 @@
 #!/usr/bin/env python3
-"""Render web/hero.svg (and a light variant) for the README. Numbers come from site/data.json."""
-import json, os
+"""Render the SKILL.md banner SVGs (web/hero-dark-*.svg, web/hero-light-*.svg). Numbers come from site/data.json.
+
+HorizonLoop product look: space black (light: ink on #f4f2fb), CRISP's blue accent light, Geist and Geist Mono.
+The fonts are subset to the glyphs used and embedded, so the banner renders the same wherever the SVG is shown.
+Needs fontTools with brotli: pip install fonttools brotli
+"""
+import base64, glob, hashlib, io, json, os, re
+
+from fontTools import subset
+from fontTools.ttLib import TTFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
+WEB = os.path.join(ROOT, "web")
 d = json.load(open(os.path.join(HERE, "data.json")))
 s = d["lanes"][0]["crisp"]                      # Sonnet lane, shipped prompt
 ste = d["ste"]; tb = sum(r["baseTok"] for r in ste); ts = sum(r["steTok"] for r in ste); tc = sum(r["crispTok"] for r in ste)
-h2h = d["headtohead"]["team"]; aw = sum(r["winner"] == "anthropic" for r in h2h); ow = sum(r["winner"] == "openai" for r in h2h)
 
 W, H = 1200, 420
+FACES = {  # key: (family, weight, file in web/fonts)
+    "sans": ("Geist", 400, "Geist-Regular.woff2"),
+    "sans5": ("Geist", 500, "Geist-Medium.woff2"),
+    "mono": ("Geist Mono", 400, "GeistMono-Regular.woff2"),
+    "mono5": ("Geist Mono", 500, "GeistMono-Medium.woff2"),
+}
+FAMILY = {"Geist": "Geist, ui-sans-serif, system-ui, sans-serif", "Geist Mono": "'Geist Mono', ui-monospace, Menlo, monospace"}
+
+logo = open(os.path.join(WEB, "logo.svg")).read()
+BUBBLE, LINES = re.findall(r' d="([^"]+)"', logo)
+
 
 def esc(t): return t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
+
+def embed(used):
+    """@font-face rules with each face subset to the characters it draws."""
+    css = ""
+    for key, chars in sorted(used.items()):
+        family, weight, file = FACES[key]
+        font = TTFont(os.path.join(WEB, "fonts", file), recalcTimestamp=False)
+        opts = subset.Options(); opts.flavor = "woff2"; opts.layout_features = ["kern"]; opts.name_IDs = []; opts.notdef_outline = True; opts.drop_tables += ["meta"]
+        sub = subset.Subsetter(opts); sub.populate(text="".join(sorted(chars))); sub.subset(font)
+        buf = io.BytesIO(); font.flavor = "woff2"; font.save(buf, reorderTables=False)
+        css += (f"@font-face{{font-family:'{family}';font-weight:{weight};"
+                f"src:url(data:font/woff2;base64,{base64.b64encode(buf.getvalue()).decode()}) format('woff2')}}")
+    return css
+
+
 def render(theme):
     dark = theme == "dark"
-    bg, panel, line = ("#0d1117", "#161b22", "#30363d") if dark else ("#ffffff", "#f6f8fa", "#d0d7de")
-    fg, muted, subtle = ("#e6edf3", "#9da7b3", "#6e7681") if dark else ("#1f2328", "#59636e", "#8c959f")
-    accent, green, red = ("#58a6ff", "#3fb950", "#f85149") if dark else ("#0969da", "#1a7f37", "#cf222e")
-    mono = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-    sans = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
+    used = {}
 
+    def text(x, y, t, face, size, fill, extra=""):
+        used.setdefault(face, set()).update(t)
+        family, weight, _ = FACES[face]
+        return f'<text x="{x}" y="{y}" font-family="{FAMILY[family]}" font-size="{size}" font-weight="{weight}" fill="{fill}"{extra}>{esc(t)}</text>'
 
+    def mono(x, y, prompt, t, pfill, fill):
+        used.setdefault("mono", set()).update(prompt + " " + t)
+        return f'<text x="{x}" y="{y}" font-family="{FAMILY["Geist Mono"]}" font-size="12" fill="{fill}"><tspan fill="{pfill}">{esc(prompt)}</tspan> {esc(t)}</text>'
 
-    stats = [(f"−{s['tokPct']:.0f}%", "tokens vs baseline", green),
-             (f"{s['wins']}/30", "blind pairings won", accent),
+    if dark:
+        bg, panel, line, line_op = "#05040b", "#0b0918", "#ffffff", ".14"
+        fg, muted, subtle, prompt = "#f2f0fa", "#a29ebb", "#6d6888", "#7cc0ff"
+        glow = [("0", "#0a7cf6"), (".55", "#7cc0ff"), ("1", "#ffffff")]
+        bubble = "#f2f0fa"
+    else:
+        bg, panel, line, line_op = "#f4f2fb", "#ffffff", "#07051a", ".12"
+        fg, muted, subtle, prompt = "#07051a", "#4f4a6b", "#7a7594", "#0a7cf6"
+        glow = [("0", "#062a5e"), ("1", "#0a7cf6")]
+        bubble = "#07051a"
+    stops = "".join(f'<stop offset="{o}" stop-color="{c}"/>' for o, c in glow)
+
+    stats = [(f"−{s['tokPct']:.0f}%", "tokens vs baseline", "url(#glow)"),
+             (f"{s['wins']}/30", "blind pairings won", fg),
              (f"{s['factsKept']:.0f}%", "required facts kept", fg),
-             (f"−{100*(1-tc/ts):.0f}%", "tokens vs ASD-STE100", green)]
+             (f"−{100*(1-tc/ts):.0f}%", "tokens vs ASD-STE100", fg)]
     stat_svg = ""
     for i, (v, label, col) in enumerate(stats):
         x = 64 + i * 150
-        stat_svg += f'<text x="{x}" y="334" font-family="{sans}" font-size="30" font-weight="650" letter-spacing="-0.5" fill="{col}">{esc(v)}</text>'
-        stat_svg += f'<text x="{x}" y="356" font-family="{sans}" font-size="11.5" fill="{muted}">{esc(label)}</text>'
+        stat_svg += text(x, 336, v, "sans5", 32, col, ' letter-spacing="-1.2"')
+        stat_svg += text(x, 358, label, "sans", 12, muted)
+
+    eyebrow = ' letter-spacing="1.6"'
+    body = f'''
+    <!-- left: mark, wordmark, promise -->
+    <svg x="64" y="44" width="58" height="58" viewBox="0 0 2216 2216"><g transform="translate(0.0,2010.0) scale(0.1,-0.1)"><path fill="{bubble}" d="{BUBBLE}"/><path fill="url(#lines)" d="{LINES}"/></g></svg>
+    {text(136, 96, "CRISP", "sans5", 60, fg, ' letter-spacing="-2.4"')}
+    {text(64, 136, "CONCISE · RELEVANT · INTUITIVE · SIMPLE · PROTOCOL", "mono5", 12.5, muted, eyebrow)}
+    {text(64, 190, "Say the useful thing once,", "sans5", 27, fg, ' letter-spacing="-0.9"')}
+    {text(64, 223, "as clearly as possible, then stop.", "sans5", 27, fg, ' letter-spacing="-0.9"')}
+    {text(64, 256, "A writing protocol for humans and LLMs. One engineer talking to another.", "sans", 14.5, muted)}
+    {text(64, 278, "Works as a system prompt, a slash command, or a verb: “crispify this.”", "sans", 14.5, muted)}
+
+    <line x1="64" y1="300" x2="640" y2="300" stroke="{line}" stroke-opacity="{line_op}"/>
+    {stat_svg}
+
+    <!-- right: install terminal -->
+    <rect x="676.5" y="52.5" width="459" height="315" rx="16" fill="{panel}" stroke="{line}" stroke-opacity="{line_op}"/>
+    <circle cx="698" cy="76" r="3.5" fill="{line}" fill-opacity=".22"/><circle cx="712" cy="76" r="3.5" fill="{line}" fill-opacity=".22"/><circle cx="726" cy="76" r="3.5" fill="{line}" fill-opacity=".22"/>
+    {text(742, 80, "CLAUDE CODE", "mono5", 11, subtle, ' letter-spacing="1"')}
+    <line x1="677" y1="96" x2="1135" y2="96" stroke="{line}" stroke-opacity="{line_op}"/>
+
+    {text(700, 128, "INSTALL", "mono5", 11, subtle, ' letter-spacing="1.4"')}
+    {mono(700, 150, "$", "claude plugins marketplace add \\", prompt, fg)}
+    {text(716, 168, "andreiverdes/awesome-claude", "mono", 12, fg)}
+    {mono(700, 186, "$", "claude plugins install awesome-claude@awesome-claude", prompt, fg)}
+
+    {text(700, 222, "USE", "mono5", 11, subtle, ' letter-spacing="1.4"')}
+    {mono(700, 244, ">", "/crisp", prompt, fg)}
+    {mono(700, 262, ">", "crispify this", prompt, fg)}
+    {mono(700, 280, ">", "make this crispier", prompt, fg)}
+
+    {text(700, 316, "OR IN ANY PROJECT", "mono5", 11, subtle, ' letter-spacing="1.4"')}
+    {mono(700, 338, "$", "python3 skills/crisp/scripts/install.py --command", prompt, fg)}
+
+    {text(W - 64, H - 24, "crisp-bench/v1 · Claude Sonnet 5.5 · 10 prompts × 3 samples · blind-judged", "mono", 11, subtle, ' text-anchor="end"')}'''
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="CRISP: say the useful thing once, then stop. {s['tokPct']:.0f}% fewer tokens, {s['wins']} of 30 blind pairings won, {s['factsKept']:.0f}% of required facts kept.">
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="{accent}" stop-opacity=".16"/>
-      <stop offset="1" stop-color="{accent}" stop-opacity="0"/>
-    </linearGradient>
+    <style>{embed(used)}</style>
+    <linearGradient id="glow" x1="0" x2="1">{stops}</linearGradient>
+    <linearGradient id="lines" x1="0" x2="1"><stop offset="0" stop-color="#0a7cf6"/><stop offset=".55" stop-color="#7cc0ff"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+    <radialGradient id="rise" cx=".5" cy="1.35" r=".9"><stop offset=".55" stop-color="#0a7cf6" stop-opacity="{'.22' if dark else '.10'}"/><stop offset="1" stop-color="#0a7cf6" stop-opacity="0"/></radialGradient>
     <clipPath id="r"><rect width="{W}" height="{H}" rx="16"/></clipPath>
   </defs>
   <g clip-path="url(#r)">
     <rect width="{W}" height="{H}" fill="{bg}"/>
-    <rect width="{W}" height="{H}" fill="url(#g)"/>
-    <rect x=".5" y=".5" width="{W-1}" height="{H-1}" rx="16" fill="none" stroke="{line}"/>
-
-    <!-- left: wordmark -->
-    <text x="64" y="96" font-family="{sans}" font-size="64" font-weight="750" letter-spacing="-2.5" fill="{fg}">CRISP</text>
-    <text x="64" y="128" font-family="{sans}" font-size="15" letter-spacing="2.2" fill="{muted}">CONCISE · RELEVANT · INTUITIVE · SIMPLE · PROTOCOL</text>
-    <text x="64" y="186" font-family="{sans}" font-size="26" font-weight="600" letter-spacing="-0.6" fill="{fg}">Say the useful thing once,</text>
-    <text x="64" y="218" font-family="{sans}" font-size="26" font-weight="600" letter-spacing="-0.6" fill="{fg}">as clearly as possible, then stop.</text>
-    <text x="64" y="252" font-family="{sans}" font-size="14.5" fill="{muted}">A writing protocol for humans and LLMs. One engineer talking to another.</text>
-    <text x="64" y="274" font-family="{sans}" font-size="14.5" fill="{muted}">Works as a system prompt, a slash command, or a verb: “crispify this.”</text>
-
-    <line x1="64" y1="300" x2="640" y2="300" stroke="{line}"/>
-    {stat_svg}
-
-    <!-- right: install terminal -->
-    <rect x="676" y="52" width="460" height="316" rx="12" fill="{panel}" stroke="{line}"/>
-    <circle cx="700" cy="76" r="5" fill="{red}" opacity=".9"/><circle cx="718" cy="76" r="5" fill="#d29922" opacity=".9"/><circle cx="736" cy="76" r="5" fill="{green}" opacity=".9"/>
-    <text x="906" y="80" text-anchor="middle" font-family="{sans}" font-size="11" fill="{subtle}">Claude Code</text>
-    <line x1="676" y1="96" x2="1136" y2="96" stroke="{line}"/>
-
-    <text x="700" y="128" font-family="{sans}" font-size="11" font-weight="650" letter-spacing="1.4" fill="{muted}">INSTALL</text>
-    <text x="700" y="150" font-family="{mono}" font-size="12" fill="{fg}"><tspan fill="{green}">$</tspan> claude plugins marketplace add \\</text>
-    <text x="716" y="168" font-family="{mono}" font-size="12" fill="{fg}">andreiverdes/awesome-claude</text>
-    <text x="700" y="186" font-family="{mono}" font-size="12" fill="{fg}"><tspan fill="{green}">$</tspan> claude plugins install awesome-claude@awesome-claude</text>
-
-    <text x="700" y="222" font-family="{sans}" font-size="11" font-weight="650" letter-spacing="1.4" fill="{muted}">USE</text>
-    <text x="700" y="244" font-family="{mono}" font-size="12" fill="{fg}"><tspan fill="{accent}">&gt;</tspan> /crisp</text>
-    <text x="700" y="262" font-family="{mono}" font-size="12" fill="{fg}"><tspan fill="{accent}">&gt;</tspan> crispify this</text>
-    <text x="700" y="280" font-family="{mono}" font-size="12" fill="{fg}"><tspan fill="{accent}">&gt;</tspan> make this crispier</text>
-
-    <text x="700" y="316" font-family="{sans}" font-size="11" font-weight="650" letter-spacing="1.4" fill="{muted}">OR IN ANY PROJECT</text>
-    <text x="700" y="338" font-family="{mono}" font-size="12" fill="{fg}"><tspan fill="{green}">$</tspan> python3 skills/crisp/scripts/install.py --command</text>
-
-    <text x="{W-64}" y="{H-24}" text-anchor="end" font-family="{sans}" font-size="11" fill="{subtle}">crisp-bench/v1 · Claude Sonnet 5.5 · 10 prompts × 3 samples · blind-judged</text>
+    <rect width="{W}" height="{H}" fill="url(#rise)"/>
+    <rect x=".5" y=".5" width="{W-1}" height="{H-1}" rx="16" fill="none" stroke="{line}" stroke-opacity="{line_op}"/>{body}
   </g>
 </svg>
 '''
 
-import hashlib, glob, re
-out = os.path.join(ROOT, "web")
-readme = os.path.join(ROOT, "README.md")
+
+skill = os.path.join(ROOT, "skills", "crisp", "SKILL.md")
 for theme in ("dark", "light"):
     svg = render(theme)
     tag = hashlib.sha1(svg.encode()).hexdigest()[:8]
-    for old in glob.glob(os.path.join(out, f"hero-{theme}-*.svg")):
+    for old in glob.glob(os.path.join(WEB, f"hero-{theme}-*.svg")):
         os.remove(old)
     name = f"hero-{theme}-{tag}.svg"
-    open(os.path.join(out, name), "w").write(svg)
-    skill = os.path.join(ROOT, "skills", "crisp", "SKILL.md")
+    open(os.path.join(WEB, name), "w").write(svg)
     sk = open(skill).read()
     sk = re.sub(rf"raw\.githubusercontent\.com/horizon-loop/crisp/main/web/hero-{theme}(-[0-9a-f]{{8}})?\.svg",
                 f"raw.githubusercontent.com/horizon-loop/crisp/main/web/{name}", sk)

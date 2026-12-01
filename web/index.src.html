@@ -9,13 +9,14 @@
 <meta property="og:title" content="CRISP · A skill for steering LLMs to be concise, relevant, intuitive and simple">
 <meta property="og:description" content="Concise · Relevant · Intuitive · Simple · Protocol. 47% fewer tokens, 21/30 blind pairings won, 97% of facts kept.">
 <meta property="og:image" content="https://crisp.horizonloop.com/og-image.png?v={{OG_V}}">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="675">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
 <meta property="og:url" content="https://crisp.horizonloop.com/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://crisp.horizonloop.com/og-image.png?v={{OG_V}}">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="preload" href="fonts/Outfit-400-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Geist-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Geist-Medium.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v={{CSS_V}}">
 </head>
 <body>
@@ -33,82 +34,59 @@
     <a href="benchmark/">Benchmark</a>
     <a class="gh" href="https://github.com/horizon-loop/crisp"><svg width="18" height="18"><use href="#gh"/></svg>GitHub</a>
   </div>
+  <a class="btn primary" href="#install">Add to Claude <span class="arr" aria-hidden="true">→</span></a>
 </div></nav>
 
-<header class="hero"><div class="wrap">
+<header class="hero space">
+  <i class="horizon" aria-hidden="true"></i>
+  <div class="wrap">
   <div>
-    <div class="lockup">
-      <span class="ticks tl"><svg viewBox="0 0 54 54"><path d="M14 10l7 13M27 6v15M40 10l-7 13" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></span>
-      <span class="ticks tr"><svg viewBox="0 0 54 54"><path d="M14 10l7 13M27 6v15M40 10l-7 13" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></span>
-      <div class="row"><svg class="mark"><use href="#mark"/></svg><span class="word">CRISP</span></div>
-      <div class="acronym" aria-label="Concise, Relevant, Intuitive, Simple, Protocol"><b>C</b>ONCISE<i>·</i><b>R</b>ELEVANT<i>·</i><b>I</b>NTUITIVE<i>·</i><b>S</b>IMPLE<i>·</i><b>P</b>ROTOCOL</div>
-    </div>
-    <h1>A <span class="blue">skill</span> for <span class="hl">steering LLMs</span> to be concise, relevant, intuitive and <span class="ul">simple.</span></h1>
-    <p class="lede">A practical writing protocol for humans and LLMs. Use it as a system prompt, a slash command, or a verb: <span class="chip">/crisp</span></p>
-  </div>
-  <div class="aside">
-    <div class="sticky">Same question.<br>Less noise.<br>More signal.
-      <svg viewBox="0 0 200 22" preserveAspectRatio="none"><path d="M4 8C50 3 110 13 196 5M14 18C70 13 120 20 170 15" fill="none" stroke="#151515" stroke-width="4" stroke-linecap="round"/></svg>
-    </div>
-    <div class="note">
-      <svg viewBox="0 0 90 90"><path d="M80 8C40 6 18 30 14 74M14 74l-8-14M14 74l14-8" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      One word.<br>A big difference.
+    <p class="eyebrow acronym" aria-label="Concise, Relevant, Intuitive, Simple, Protocol"><span><b>C</b>oncise<i>·</i><b>R</b>elevant<i>·</i><b>I</b>ntuitive<i>·</i><b>S</b>imple<i>·</i><b>P</b>rotocol</span></p>
+    <h1>A skill for <span class="glow">steering LLMs</span> to be concise, relevant, intuitive and simple.</h1>
+    <p class="lede">A practical writing protocol for humans and LLMs. Use it as a system prompt, a slash command, or a verb: <span class="chip">/crisp</span> <span class="aside">One word. A big difference.</span></p>
+    <div class="cmd"><code><b>$</b> claude plugins marketplace add horizon-loop/crisp</code><button class="btn" data-copy="claude plugins marketplace add horizon-loop/crisp">Copy</button></div>
+    <div class="stats">
+      <div class="stat g"><b>−47%</b><span>tokens vs baseline</span></div>
+      <div class="stat"><b>21/30</b><span>blind pairings won</span></div>
+      <div class="stat"><b>97%</b><span>facts kept</span></div>
+      <div class="stat"><b>−30%</b><span>tokens vs ASD&#8209;STE100</span></div>
     </div>
   </div>
-</div>
+  <div class="shot">
+    <p class="eyebrow">Before / after · same facts, fewer words</p>
+    <div class="term">
+      <div class="bar"><i></i><i></i><i></i><span class="t">Before · 43 words</span></div>
+      <pre><s>Great question! There are a few different ways you could approach this, but generally speaking, the best option in most cases would probably be to look into using a connection pool. I hope this helps, let me know if you have any questions!</s></pre>
+      <div class="bar"><i class="on"></i><span class="t">CRISP · 16 words · <b>−63% words · nothing lost</b></span></div>
+      <pre><em>Use a connection pool. Opening a connection per request exhausts the database's connection limit under load.</em></pre>
+      <div class="bar"><span>Same question. Less noise. More signal.</span></div>
+    </div>
+  </div>
+  </div>
 </header>
-<div class="statsrow"><div class="wrap">
-  <div class="stats">
-    <span class="ticks tl"><svg viewBox="0 0 54 54"><path d="M14 10l7 13M27 6v15M40 10l-7 13" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></span>
-    <span class="ticks tr"><svg viewBox="0 0 54 54"><path d="M14 10l7 13M27 6v15M40 10l-7 13" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></span>
-    <div class="stat g"><b>−47%</b><span>tokens vs baseline</span></div>
-    <div class="stat b"><b>21/30</b><span>blind pairings won</span></div>
-    <div class="stat"><b>97%</b><span>facts kept</span></div>
-    <div class="stat g"><b>−30%</b><span>tokens vs ASD&#8209;STE100</span></div>
-  </div>
-</div></div>
-
-<section><div class="wrap">
-  <p class="eyebrow">same facts, fewer words</p>
-  <h2>Before / after</h2>
-  <div class="ba">
-    <div class="box before">
-      <div class="h"><b>BEFORE</b> <span>· 43 WORDS</span></div>
-      <span class="badge"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></span>
-      <p>Great question! There are a few different ways you could approach this, but generally speaking, the best option in most cases would probably be to look into using a connection pool. I hope this helps, let me know if you have any questions!</p>
-    </div>
-    <svg class="arrow" viewBox="0 0 70 40"><path d="M4 26C22 8 42 12 62 22M62 22l-12-12M62 22l-15 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <div class="box after">
-      <div class="h"><b>CRISP</b> <span>· 16 WORDS</span></div>
-      <span class="badge"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 9.5l3.2 3.2L14 5.8" fill="none" stroke="#0b1a10" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      <p>Use a connection pool. Opening a connection per request exhausts the database's connection limit under load.</p>
-      <div class="center"><span class="brush">−63% words · nothing lost</span></div>
-    </div>
-  </div>
-</div></section>
 
 <section id="stands"><div class="wrap">
   <p class="eyebrow">what it stands for</p>
   <h2>Five letters, five promises.</h2>
   <p class="sub">CRISP is an acronym and a verb. Each letter is a design goal, and each goal has rules a human or a model can check.</p>
   <div class="letters">
-    <div class="letter" style="--c: var(--purple)"><span class="big">C</span>
+    <div class="letter"><span class="big">C</span>
       <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4h14l8 8v24H10z"/><path d="M24 4v8h8M15 20h12M15 26h12M15 32h7"/></svg>
       <h3><em>C</em>oncise</h3><p>Say everything necessary, nothing unnecessary. Fewer tokens, same meaning.</p>
       <div class="rule">say it once, then stop</div></div>
-    <div class="letter" style="--c: var(--blue)"><span class="big">R</span>
+    <div class="letter"><span class="big">R</span>
       <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="18" cy="22" r="14"/><circle cx="18" cy="22" r="8"/><circle cx="18" cy="22" r="2.5" fill="currentColor"/><path d="M18 22L34 6M28 6h6v6"/></svg>
       <h3><em>R</em>elevant</h3><p>Only what helps the question at hand. On-topic answers, no fluff, no unasked tangents.</p>
       <div class="rule">keep what changes action</div></div>
-    <div class="letter" style="--c: var(--green)"><span class="big">I</span>
+    <div class="letter"><span class="big">I</span>
       <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 28c0-4-5-6-5-13a11 11 0 0 1 22 0c0 7-5 9-5 13zM15 33h10M17 37h6M20 2v2M6 7l2 2M34 7l-2 2"/></svg>
       <h3><em>I</em>ntuitive</h3><p>Understood on first read. Answer first, natural order, structure that's easy to follow.</p>
       <div class="rule">answer first</div></div>
-    <div class="letter" style="--c: var(--orange)"><span class="big">S</span>
+    <div class="letter"><span class="big">S</span>
       <svg viewBox="0 0 40 40" fill="currentColor"><path d="M23 2L7 23h11l-3 15 18-22H21z"/></svg>
       <h3><em>S</em>imple</h3><p>The plainest words that keep the precision. Straight to the point, less cognitive load.</p>
       <div class="rule">plain words, same words</div></div>
-    <div class="letter" style="--c: var(--yellow)"><span class="big">P</span>
+    <div class="letter"><span class="big">P</span>
       <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="6" width="26" height="30" rx="3"/><path d="M14 4h12v6H14zM13 19l3 3 6-6M13 29l3 3 6-6M25 20h3M25 30h3"/></svg>
       <h3><em>P</em>rotocol</h3><p>Not a vibe: ten explicit rules, each with a yes/no check. Repeatable by people and models.</p>
       <div class="rule">every rule has a check</div></div>
@@ -118,7 +96,7 @@
 <section id="rules"><div class="wrap">
   <p class="eyebrow">the protocol</p>
   <h2>Ten rules. Each one has a check.</h2>
-  <p class="sub">When rules conflict: no ambiguity, then easy to understand, easy to scan, relevant, conversational, simple, concise, few tokens. Precision is never traded for length. <a href="https://github.com/horizon-loop/crisp/blob/main/CRISP.md">Full protocol, reasons, and research →</a></p>
+  <p class="sub">When rules conflict: no ambiguity, then easy to understand, easy to scan, relevant, conversational, simple, concise, few tokens. Precision is never traded for length. <a href="https://github.com/horizon-loop/crisp/blob/main/CRISP.md">Full protocol, reasons, and research&nbsp;→</a></p>
   <div class="rules">
     <div class="r"><i>01</i><div><b>Answer first</b><span>The first sentence is the answer, decision, result, or ask.</span></div></div>
     <div class="r"><i>02</i><div><b>Say it once</b><span>No preview, recap, restated question, or restated shared context.</span></div></div>
@@ -150,7 +128,7 @@
   <div class="tabs itabs" role="tablist" aria-label="Install for">
     <button role="tab" aria-selected="true" data-itab="claude">Claude</button>
     <button role="tab" aria-selected="false" data-itab="codex">Codex</button>
-    <button role="tab" aria-selected="false" disabled title="Cursor, Gemini CLI, ChatGPT: coming soon">More <span class="hand">soon</span></button>
+    <button role="tab" aria-selected="false" disabled title="Cursor, Gemini CLI, ChatGPT: coming soon">More <span class="soon">soon</span></button>
   </div>
 
   <div class="itab" data-itab="claude">
@@ -178,14 +156,14 @@
     <div class="path then">
       <div class="ph"><span class="num">✓</span><div><b>Then just ask</b><span>in any chat</span></div></div>
       <div class="say"><code>/crisp</code><code>crispify this</code><code>make this crispier</code><code>/crisp 3</code></div>
-      <p class="pnote">One-click install from Claude's plugin directory is in review. <span class="hand blue">soon!</span></p>
+      <p class="pnote">One-click install from Claude's plugin directory is in review. <span class="blue">soon!</span></p>
     </div>
   </div>
 
   <h3 class="sub-h">Prefer the terminal?</h3>
   <div class="install">
     <div class="term">
-      <div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span>Claude Code</span></div>
+      <div class="bar"><i></i><i></i><i></i><span class="t">Claude Code</span></div>
 <pre><span class="k">INSTALL</span>
 <span class="p">$</span> claude plugins marketplace add horizon-loop/crisp
 <span class="p">$</span> claude plugins install crisp@crisp
@@ -231,7 +209,7 @@
   <h3 class="sub-h">Prefer the terminal?</h3>
   <div class="install">
     <div class="term">
-      <div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span>Codex</span></div>
+      <div class="bar"><i></i><i></i><i></i><span class="t">Codex</span></div>
 <pre><span class="k">INSTALL</span>
 <span class="p">$</span> mkdir -p ~/.agents/skills &amp;&amp; cd ~/.agents/skills
 <span class="p">$</span> curl -sL https://crisp.horizonloop.com/crisp-skill.zip -o crisp.zip
@@ -254,15 +232,15 @@
       <p class="eyebrow">tested, not assumed</p>
       <h2>Blind-judged against no prompt at all.</h2>
       <p class="sub" style="margin-bottom:24px">10 prompts across five scenarios, 3 samples each, judged pairwise with required facts fixed before the run. Plus a second model lane and a head-to-head against a second team's build.</p>
-      <a class="btn" href="benchmark/">Open the benchmark →</a>
+      <a class="btn primary" href="benchmark/">Open the benchmark <span class="arr" aria-hidden="true">→</span></a>
     </div>
     <div class="bars">
       <div class="bar"><span>Baseline, no prompt</span><div class="track"><div class="fill" style="width:100%;background:var(--subtle)"></div></div><span class="v">706 tok</span></div>
       <div class="bar"><span>ASD-STE100 rewrite</span><div class="track"><div class="fill" style="width:100%;background:var(--red)"></div></div><span class="v" style="color:var(--red)">+13%</span></div>
-      <div class="bar"><span>Crispify (rewrite)</span><div class="track"><div class="fill" style="width:80%;background:var(--blue)"></div></div><span class="v">−20%</span></div>
-      <div class="bar"><span>/crisp (direct)</span><div class="track"><div class="fill" style="width:53%;background:var(--green)"></div></div><span class="v" style="color:var(--green)">−47%</span></div>
-      <div class="bar"><span>Wins vs baseline</span><div class="track"><div class="fill" style="width:70%;background:var(--blue)"></div></div><span class="v">21/30</span></div>
-      <div class="bar"><span>Facts kept</span><div class="track"><div class="fill" style="width:97%;background:var(--blue)"></div></div><span class="v">97%</span></div>
+      <div class="bar"><span>Crispify (rewrite)</span><div class="track"><div class="fill" style="width:80%;background:var(--a1)"></div></div><span class="v">−20%</span></div>
+      <div class="bar"><span>/crisp (direct)</span><div class="track"><div class="fill accent" style="width:53%"></div></div><span class="v" style="color:var(--a2)">−47%</span></div>
+      <div class="bar"><span>Wins vs baseline</span><div class="track"><div class="fill" style="width:70%;background:var(--a1)"></div></div><span class="v">21/30</span></div>
+      <div class="bar"><span>Facts kept</span><div class="track"><div class="fill" style="width:97%;background:var(--a1)"></div></div><span class="v">97%</span></div>
     </div>
   </div>
 </div></section>
@@ -270,13 +248,14 @@
 <section><div class="wrap">
   <div class="cta-row">
     <a class="pill" href="https://github.com/horizon-loop/crisp"><svg><use href="#gh"/></svg>github.com/horizon-loop/crisp <span aria-hidden="true">→</span></a>
-    <div class="signoff">Open source.<br>Try it. Use it.<br>Make LLMs crisp.</div>
+    <div class="signoff">Open source.<br>Try it. Use it.<br><span class="glow">Make LLMs crisp.</span></div>
   </div>
 </div></section>
 
 <footer><div class="wrap">
   <span>CRISP · Concise · Relevant · Intuitive · Simple · Protocol</span>
   <span><a href="https://github.com/horizon-loop/crisp">GitHub</a> · <a href="https://github.com/horizon-loop/crisp/blob/main/CRISP.md">Protocol</a> · <a href="benchmark/">Benchmark</a> · <a href="https://github.com/horizon-loop/crisp/blob/main/LICENSE">MIT</a></span>
+  <a class="endorse" href="https://horizonloop.com">a <span class="hl-logo" role="img" aria-label="HorizonLoop"></span> project</a>
 </div></footer>
 <script>
 document.querySelectorAll("[data-copy]").forEach((el) => el.addEventListener("click", async () => {

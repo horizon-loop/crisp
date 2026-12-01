@@ -11,7 +11,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://crisp.horizonloop.com/og-image.png?v={{OG_V}}">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="preload" href="../fonts/Outfit-400-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/Geist-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/Geist-Medium.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css?v={{CSS_V}}">
 </head>
 <body>
@@ -26,32 +27,36 @@
     <a href="../#stands">What it stands for</a>
     <a href="../#rules">Rules</a>
     <a href="../#install">Install</a>
-    <a href="./" style="color:var(--fg)">Benchmark</a>
+    <a href="./" aria-current="page">Benchmark</a>
     <a class="gh" href="https://github.com/horizon-loop/crisp"><svg width="18" height="18"><use href="#gh"/></svg>GitHub</a>
   </div>
+  <a class="btn primary" href="../#install">Add to Claude <span class="arr" aria-hidden="true">→</span></a>
 </div></nav>
 
-<header class="hero" style="padding-bottom:0"><div class="wrap" style="display:block">
+<header class="bhero space">
+  <i class="horizon" aria-hidden="true"></i>
+  <div class="wrap">
   <p class="eyebrow">tested, not assumed</p>
-  <h1 style="font-size:64px;margin-bottom:18px">The <span class="hl">benchmark</span>, every answer <span class="ul">included.</span></h1>
+  <h1>The benchmark, every answer <span class="glow">included.</span></h1>
   <p class="lede">10 prompts across five scenarios, 3 samples each, blind-judged against the same model with no instructions. Required facts per prompt were fixed before the run. Pick a comparison:</p>
   <div class="tabs" role="tablist" aria-label="Comparison">
     <button role="tab" aria-selected="true" data-tab="baseline">CRISP vs baseline</button>
     <button role="tab" aria-selected="false" data-tab="ste">CRISP vs ASD-STE100</button>
     <button role="tab" aria-selected="false" data-tab="teams">Anthropic vs OpenAI</button>
   </div>
-</div></header>
+  </div>
+</header>
 
 <main class="wrap" id="app"></main>
 
-<section><div class="wrap">
+<section class="bcta"><div class="wrap">
   <div class="cta-row">
     <a class="pill" href="https://github.com/horizon-loop/crisp/tree/main/shared"><svg><use href="#gh"/></svg>raw data, fixtures &amp; rubric <span aria-hidden="true">→</span></a>
-    <div class="signoff">Don't trust us.<br>Rerun it.</div>
+    <div class="signoff">Don't trust us.<br><span class="glow">Rerun it.</span></div>
   </div>
 </div></section>
 
-<section style="padding:0 0 40px"><div class="wrap">
+<section class="msec"><div class="wrap">
   <p class="eyebrow">how we measured</p>
   <div class="method">
     <div><b>Words</b><span>Counted by splitting on whitespace.</span></div>
@@ -63,6 +68,7 @@
 <footer><div class="wrap">
   <span>CRISP · Concise · Relevant · Intuitive · Simple · Protocol</span>
   <span><a href="../">Home</a> · <a href="https://github.com/horizon-loop/crisp">GitHub</a> · <a href="https://github.com/horizon-loop/crisp/blob/main/CRISP.md">Protocol</a> · <a href="https://github.com/horizon-loop/crisp/blob/main/LICENSE">MIT</a></span>
+  <a class="endorse" href="https://horizonloop.com">a <span class="hl-logo" role="img" aria-label="HorizonLoop"></span> project</a>
 </div></footer>
 
 <script id="crisp-data" type="application/json">{{DATA}}</script>
@@ -74,7 +80,7 @@ const FIX = ["s1a","s1b","s2a","s2b","s3a","s3b","s4a","s4b","s5a","s5b"];
 const SCEN = { s1: "Technical Q&A", s2: "Debugging", s3: "Spec / plan", s4: "Status update", s5: "Comparison" };
 const DIMS = ["correctness","clarity","ambiguity","scanability","relevance","conversational","completeness"];
 const V = (n) => `var(--${n})`;
-const C = { base: V("subtle"), crisp: V("green"), crispify: V("blue"), ste: V("red"), ant: V("blue"), oai: V("orange"), win: V("green"), tie: V("line-2"), loss: V("red") };
+const C = { base: V("subtle"), crisp: V("a2"), crispify: V("a1"), ste: V("red"), ant: V("a2"), oai: V("orange"), win: V("green"), tie: V("line-2"), loss: V("red") };
 const sum = (a) => a.reduce((x, y) => x + y, 0);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const fmt = (n) => n >= 1000 ? (n / 1000).toFixed(1) + "k" : String(Math.round(n));
@@ -102,7 +108,7 @@ function legend(items) { return `<div class="legend">${items.map(([l, c]) => `<s
 function donut(parts, center) {
   const S = 156, sw = 28, r = (S - sw) / 2, circ = 2 * Math.PI * r, tot = sum(parts.map((p) => p.v)); let off = 0, arcs = "";
   parts.forEach((p) => { const len = (circ * p.v) / tot; arcs += `<circle cx="${S / 2}" cy="${S / 2}" r="${r}" fill="none" stroke="${p.color}" stroke-width="${sw}" stroke-dasharray="${len} ${circ - len}" stroke-dashoffset="${-off}" transform="rotate(-90 ${S / 2} ${S / 2})"/>`; off += len; });
-  return `<div class="donut"><svg width="${S}" height="${S}" viewBox="0 0 ${S} ${S}" style="flex:none">${arcs}<text x="${S / 2}" y="${S / 2 + 8}" text-anchor="middle" style="font:900 28px var(--display);fill:var(--fg)">${esc(center)}</text></svg>
+  return `<div class="donut"><svg width="${S}" height="${S}" viewBox="0 0 ${S} ${S}" style="flex:none">${arcs}<text x="${S / 2}" y="${S / 2 + 9}" text-anchor="middle" style="font:500 28px var(--sans);letter-spacing:-.03em;fill:var(--fg)">${esc(center)}</text></svg>
     <table>${parts.map((p) => `<tr><td><i style="background:${p.color}"></i>${esc(p.label)}</td><td class="n">${p.text ?? p.v}</td><td class="n" style="color:var(--subtle)">${((100 * p.v) / tot).toFixed(0)}%</td></tr>`).join("")}</table></div>`;
 }
 function dumbbell(series) {
@@ -126,8 +132,8 @@ function wtlRows(rows, labels = ["CRISP preferred", "Tie", "Baseline preferred"]
 const card = (title, desc, body, cls = "") => `<div class="card ${cls}"><h3>${title}</h3>${desc ? `<p class="d">${desc}</p>` : ""}${body}</div>`;
 const statStrip = (items) => `<div class="statsrow"><div class="stats">${items.map(([v, l, cls]) => `<div class="stat ${cls || ""}"><b>${v}</b><span>${l}</span></div>`).join("")}</div></div>`;
 const why = (items) => `<ul class="why">${items.map(([b, t, warn]) => `<li><span class="dot ${warn ? "warn" : ""}">${warn ? BANG : CHECK}</span><span><b>${b}</b> ${t}</span></li>`).join("")}</ul>`;
-const verdict = (eyebrow, title, items, sticky) => `<div class="verdict"><div><p class="eyebrow">${eyebrow}</p><h2>${title}</h2>${why(items)}</div><div class="aside" style="min-height:0"><div class="sticky" style="font-size:32px">${sticky}<svg viewBox="0 0 200 22" preserveAspectRatio="none"><path d="M4 8C50 3 110 13 196 5M14 18C70 13 120 20 170 15" fill="none" stroke="#151515" stroke-width="4" stroke-linecap="round"/></svg></div></div></div>`;
-const section = (eyebrow, title, body) => `<section style="padding:44px 0 0"><p class="eyebrow">${eyebrow}</p><h2 style="font-size:38px">${title}</h2>${body}</section>`;
+const verdict = (eyebrow, title, items, quote) => `<div class="verdict"><div><p class="eyebrow">${eyebrow}</p><h2>${title}</h2>${why(items)}</div><p class="quote">${quote}</p></div>`;
+const section = (eyebrow, title, body) => `<section class="bsec"><p class="eyebrow">${eyebrow}</p><h2>${title}</h2>${body}</section>`;
 
 /* ---------- data explorer ---------- */
 function explorer(id, cols, { fixtures = FIX, extra } = {}) {
@@ -162,7 +168,7 @@ const sample = (lane, arm) => (f, s) => arm === "baseline" ? lane.baselineSample
 function tabBaseline() {
   const s = L.sonnet.crisp, cf = L.sonnet.crispify, g = L.ant.crisp;
   const scen = Object.keys(SCEN).map((k) => { const ps = s.perFixture.filter((p) => p.id.startsWith(k)); return { label: SCEN[k], w: sum(ps.map((p) => p.w)), t: sum(ps.map((p) => p.t)), l: sum(ps.map((p) => p.l)) }; });
-  return verdict("CRISP vs no prompt at all", `CRISP wins <span class="blue">${s.wins} of 30</span> blind pairings.`, [
+  return verdict("CRISP vs no prompt at all", `CRISP wins <span class="glow">${s.wins} of 30</span> blind pairings.`, [
       ["Shorter without being worse.", `Tokens ${pct(-s.tokPct)}. Relevance ${s.dims.relevance.base} → ${s.dims.relevance.arm}, clarity ${s.dims.clarity.base} → ${s.dims.clarity.arm}, conversational ${s.dims.conversational.base} → ${s.dims.conversational.arm}. Correctness holds at ${s.dims.correctness.arm}.`],
       ["The facts stay.", `${s.factsKept.toFixed(0)}% of required facts kept. Every lost fact is listed below.`],
       ["Rewriting is nearly free.", `"Crispify this" on an existing answer keeps ${cf.factsKept.toFixed(0)}% of facts, saves ${cf.tokPct.toFixed(0)}%, and won ${cf.wins} of 30.`],
@@ -176,7 +182,7 @@ function tabBaseline() {
       ${card("Judge scores, baseline → CRISP", "Hollow: baseline mean. Filled: CRISP mean. 1–5, 30 pairs.", dumbbell([{ color: C.crisp, from: DIMS.map((d) => s.dims[d].base), to: DIMS.map((d) => s.dims[d].arm) }]))}
       ${card("Verdicts by scenario", "Wins · ties · losses for CRISP.", wtlRows(scen))}
       ${card("What compression lost", "Facts the baseline had and CRISP dropped (prompt:fact · times).", `<table class="lost">${s.mostLost.map(([k, n]) => { const [fid, fct] = k.split(":"); const fx = D.fixtures[fid].facts.find((x) => x.id === fct); return `<tr><td>${k} · ${n}×</td><td>${esc(fx ? fx.text : "")}</td></tr>`; }).join("")}</table>`)}
-      ${card("Second lane: an already-terse model", `GPT-6 Luna writes ${g.baseWords}-word answers with no prompt, so there is less to cut. CRISP still trims ${g.tokPct.toFixed(0)}%, goes ${g.wins}–${g.ties}–${g.losses}, and raises correctness ${g.dims.correctness.base} → ${g.dims.correctness.arm}.`, `<div class="hb">${[["Claude Sonnet 5.5", s.baseTok, s.armTok, s.tokPct], ["GPT-6 Luna", g.baseTok, g.armTok, g.tokPct]].map(([n, b, a, pc]) => `<div class="hb-blk"><b>${n}</b><div class="hb-row"><div class="hb-t"><i style="width:${(100 * b) / s.baseTok}%;background:var(--subtle)"></i></div><span>${fmt(b)}</span></div><div class="hb-row"><div class="hb-t"><i style="width:${(100 * a) / s.baseTok}%;background:var(--green)"></i></div><span style="color:var(--green)">${fmt(a)} · ${pct(-pc)}</span></div></div>`).join("")}</div>${legend([["Baseline tokens", C.base], ["With CRISP", C.crisp]])}`)}
+      ${card("Second lane: an already-terse model", `GPT-6 Luna writes ${g.baseWords}-word answers with no prompt, so there is less to cut. CRISP still trims ${g.tokPct.toFixed(0)}%, goes ${g.wins}–${g.ties}–${g.losses}, and raises correctness ${g.dims.correctness.base} → ${g.dims.correctness.arm}.`, `<div class="hb">${[["Claude Sonnet 5.5", s.baseTok, s.armTok, s.tokPct], ["GPT-6 Luna", g.baseTok, g.armTok, g.tokPct]].map(([n, b, a, pc]) => `<div class="hb-blk"><b>${n}</b><div class="hb-row"><div class="hb-t"><i style="width:${(100 * b) / s.baseTok}%;background:var(--subtle)"></i></div><span>${fmt(b)}</span></div><div class="hb-row"><div class="hb-t"><i style="width:${(100 * a) / s.baseTok}%;background:${C.crisp}"></i></div><span style="color:${C.crisp}">${fmt(a)} · ${pct(-pc)}</span></div></div>`).join("")}</div>${legend([["Baseline tokens", C.base], ["With CRISP", C.crisp]])}`)}
     </div>`)
   + explorer("base", null);
 }
@@ -186,7 +192,7 @@ function tabSTE() {
   const st = D.ste, tb = sum(st.map((r) => r.baseTok)), ts = sum(st.map((r) => r.steTok)), tc = sum(st.map((r) => r.crispTok));
   const hs = D.headtohead && D.headtohead.ste, wins = hs ? hs.filter((r) => r.winner === "crisp").length : 0;
   const dimAvg = (n) => DIMS.map((d) => sum(hs.map((r) => r.scores[n][d])) / hs.length);
-  return verdict("CRISP vs ASD-STE100", `CRISP uses <span class="blue">${(100 * (1 - tc / ts)).toFixed(0)}% fewer tokens</span> than STE.`, [
+  return verdict("CRISP vs ASD-STE100", `CRISP uses <span class="glow">${(100 * (1 - tc / ts)).toFixed(0)}% fewer tokens</span> than STE.`, [
       ["STE edits grammar; CRISP edits content.", `On the same five answers, STE grows the text by ${(100 * (ts / tb - 1)).toFixed(0)}% and CRISP shrinks it by ${(100 * (1 - tc / tb)).toFixed(0)}%.`],
       ["STE was built for non-native readers of maintenance manuals.", "Its 20/25-word caps, no -ing forms, no modals and closed dictionary buy translatability, not density."],
       ["STE has no rule against blabbering.", `"This is the mutable default argument problem in Python" is a perfect STE sentence. CRISP deletes it.`],
@@ -199,7 +205,7 @@ function tabSTE() {
       ${hs ? card("Blind verdicts", "Which rewrite a competent engineer would rather receive.", donut([{ label: "CRISP preferred", v: wins, color: C.win }, { label: "Tie", v: hs.filter((r) => r.winner === "tie").length, color: C.tie }, { label: "STE preferred", v: hs.filter((r) => r.winner === "ste").length, color: C.loss }], `${wins}/${hs.length}`)) : ""}
     </div>`)
   + explorer("ste", null, { fixtures: st.map((r) => r.id) })
-  + `<p class="caveat">STE applied by a model from a rule summary (caps, imperative, no -ing/modals, keep articles, one word one meaning), not a certified STE checker. n = 5.</p>`;
+  + `<p class="footnote">STE applied by a model from a rule summary (caps, imperative, no -ing/modals, keep articles, one word one meaning), not a certified STE checker. n = 5.</p>`;
 }
 
 /* ---------- TAB 3: teams ---------- */
@@ -210,7 +216,7 @@ function tabTeams() {
   const scen = Object.keys(SCEN).map((k) => { const rs = ht.filter((r) => r.id.startsWith(k)); return { label: SCEN[k], w: rs.filter((r) => r.winner === "anthropic").length, t: rs.filter((r) => r.winner === "tie").length, l: rs.filter((r) => r.winner === "openai").length }; });
   const row = (l, av, ov, better) => `<div class="row"><span>${l}</span><b class="${better ? "better" : ""}">${av}</b></div>`;
   const side = (who, win, rows) => `<div class="side ${win ? "win" : ""}"><div class="who">${who}${win ? `<span class="tag">winner ✓</span>` : ""}</div>${rows}</div>`;
-  return verdict("two teams, one spec", `<span class="blue">Anthropic</span> wins, ${aw}–${tw}–${ow} head-to-head.`, [
+  return verdict("two teams, one spec", `<span class="glow">Anthropic</span> wins, ${aw}–${tw}–${ow} head-to-head.`, [
       ["Same fixtures, harness, baseline and judge.", "Two independent agent teams built CRISP from the same brief; a shared harness ran both 80-word prompts on gpt-6-luna."],
       ["Head-to-head, blind.", `Each team's answer to the same prompt and sample, judged against each other by Claude Opus 5.5, which neither team generated with: Anthropic ${aw}, OpenAI ${ow}, ${tw} ties.`],
       ["Against the baseline too.", `${a.wins}–${a.ties}–${a.losses} vs ${o.wins}–${o.ties}–${o.losses}; fewer tokens (${pct(-a.tokPct)} vs ${pct(-o.tokPct)}) and more facts kept (${a.factsKept.toFixed(0)}% vs ${o.factsKept.toFixed(0)}%).`],

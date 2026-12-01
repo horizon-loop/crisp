@@ -9,4 +9,4 @@ This repository is MIT (see `LICENSE`), except for the material below.
 
 ## Fonts
 
-The homepage self-hosts Outfit, Caveat, and JetBrains Mono from `web/fonts/` under the SIL Open Font License 1.1; licence texts in `fonts/`.
+The site self-hosts Geist and Geist Mono from `web/fonts/` under the SIL Open Font License 1.1; licence text in `fonts/`.

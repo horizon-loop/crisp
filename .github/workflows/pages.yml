@@ -1,9 +1,11 @@
-name: Publish benchmark page
+# The site itself is published by horizon-loop/horizonloop.com at horizonloop.com/products/crisp/ (it copies web/).
+# This repo's own Pages (crisp.horizonloop.com) serves redirects there, plus the non-HTML files so download links work.
+name: Publish redirects to horizonloop.com/products/crisp
 
 on:
   push:
     branches: [main]
-    paths: ["web/**"]
+    paths: ["web/**", "site/redirects.py", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions:
@@ -22,9 +24,10 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/checkout@v7
+      - run: python3 site/redirects.py
+      - uses: actions/upload-pages-artifact@v5
         with:
-          path: web
+          path: _redirects
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

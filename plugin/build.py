@@ -34,7 +34,7 @@ def main():
         "version": VERSION,
         "description": "Say the useful thing once, then stop. A writing protocol for LLM replies, specs, status updates, and agent messages: answer first, no filler, no repetition, plain words, structure only when it helps. Adds /crisp and 'crispify this'.",
         "author": {"name": "HorizonLoop", "url": "https://github.com/horizon-loop"},
-        "homepage": "https://crisp.horizonloop.com/",
+        "homepage": "https://horizonloop.com/products/crisp/",
         "repository": "https://github.com/horizon-loop/crisp-plugin",
         "license": "MIT",
         "keywords": ["writing", "concise", "style", "prompting", "agents", "token-efficiency"],

@@ -37,7 +37,7 @@ With CRISP (80 words):
 
 ## Measured
 
-Blind pairwise judging against the same model with no instructions, 10 prompts × 3 samples (Claude Sonnet 5.5, judged by Claude Opus 5.5): **47% fewer tokens, 21 of 30 pairings preferred, 97% of required facts kept.** Rewriting an existing answer with CRISP ("crispify this") scored 27 of 30. Full method, raw data, and a second lane on GPT-6: [crisp.horizonloop.com/benchmark](https://crisp.horizonloop.com/benchmark/).
+Blind pairwise judging against the same model with no instructions, 10 prompts × 3 samples (Claude Sonnet 5.5, judged by Claude Opus 5.5): **47% fewer tokens, 21 of 30 pairings preferred, 97% of required facts kept.** Rewriting an existing answer with CRISP ("crispify this") scored 27 of 30. Full method, raw data, and a second lane on GPT-6: [horizonloop.com/products/crisp/benchmark](https://horizonloop.com/products/crisp/benchmark/).
 
 ## For projects
 

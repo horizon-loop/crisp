@@ -7,7 +7,7 @@
       "name": "crisp",
       "source": { "source": "github", "repo": "horizon-loop/crisp-plugin" },
       "description": "Say the useful thing once, then stop. Adds /crisp and 'crispify this' to Claude: answer first, no filler, no repetition, plain words, structure only when it helps.",
-      "homepage": "https://crisp.horizonloop.com/",
+      "homepage": "https://horizonloop.com/products/crisp/",
       "license": "MIT",
       "keywords": ["writing", "concise", "style", "prompting"]
     }

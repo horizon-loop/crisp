@@ -6,12 +6,12 @@
 
 | Want to… | Open |
 |---|---|
-| Install it (no terminal) | Claude app → **Customize** → **Plugins** → **Add** → **Add marketplace** → `horizon-loop/crisp`. Or upload [crisp-skill.zip](https://crisp.horizonloop.com/crisp-skill.zip) under **Customize** → **Skills**. [Steps below](#install) |
+| Install it (no terminal) | Claude app → **Customize** → **Plugins** → **Add** → **Add marketplace** → `horizon-loop/crisp`. Or upload [crisp-skill.zip](https://horizonloop.com/products/crisp/crisp-skill.zip) under **Customize** → **Skills**. [Steps below](#install) |
 | Use it in a project | `python3 skills/crisp/scripts/install.py --command` from the project root (adds a CRISP block to `AGENTS.md`/`CLAUDE.md` and a `/crisp` slash command) |
 | Read the rules | `skills/crisp/SKILL.md` (one page) or `CRISP.md` section 7 and 22 |
 | Paste a prompt | `skills/crisp/prompts/crisp.md` (80 words), `crisp-minimal.md` (200), `crisp-full.md` (590) |
 | See the evidence | `CRISP.md` sections 1-3 (synthesis), `research/lanes/` (five source lanes with URLs) |
-| See the benchmark | [crisp.horizonloop.com/benchmark](https://crisp.horizonloop.com/benchmark/) (3-tab dashboard); `CRISP.md` section 21; `bench/README.md` to rerun |
+| See the benchmark | [horizonloop.com/products/crisp/benchmark](https://horizonloop.com/products/crisp/benchmark/) (3-tab dashboard); `CRISP.md` section 21; `bench/README.md` to rerun |
 
 ## Docs
 
@@ -28,7 +28,7 @@ CRISP installs from the Claude app, with no terminal. Whatever you add there fol
 
 **B. As a skill** (any plan, including Free)
 
-1. Download [crisp-skill.zip](https://crisp.horizonloop.com/crisp-skill.zip).
+1. Download [crisp-skill.zip](https://horizonloop.com/products/crisp/crisp-skill.zip).
 2. In Claude, click **Customize** → **Skills** → **+** → **Create skill** → **Upload a skill**.
 3. Choose the ZIP. CRISP appears in your skills list, switched on.
 
@@ -85,7 +85,7 @@ Drop-in system prompts in `skills/crisp/prompts/`: `crisp.md` (80 words, inject 
 
 ### Benchmark
 
-[crisp.horizonloop.com/benchmark](https://crisp.horizonloop.com/benchmark/): three tabs (CRISP vs baseline, CRISP vs ASD-STE100, Anthropic vs OpenAI builds) with every answer and judge note underneath. `bench/README.md` has the five commands to rerun it; `shared/` holds the fixtures, rubric, and both teams' results.
+[horizonloop.com/products/crisp/benchmark](https://horizonloop.com/products/crisp/benchmark/): three tabs (CRISP vs baseline, CRISP vs ASD-STE100, Anthropic vs OpenAI builds) with every answer and judge note underneath. `bench/README.md` has the five commands to rerun it; `shared/` holds the fixtures, rubric, and both teams' results.
 
 ### Maintaining
 

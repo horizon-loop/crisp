@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
-"""web/ -> _redirects/: what crisp.horizonloop.com serves now that the site lives at horizonloop.com/products/crisp/.
+"""-> _redirects/: what crisp.horizonloop.com serves now that CRISP's pages live at horizonloop.com/products/crisp/.
 
-Every HTML page becomes a stub that sends the browser to the same path on horizonloop.com; every other file (the skill
-zip, images, fonts) is copied as is, because a download link cannot redirect. A 404 page redirects any other path.
+The old pages (/ and /benchmark/) become stubs that send the browser to the same path on horizonloop.com; the files
+in web/ (the skill zip, banners) are copied as is, because a download or image link cannot redirect. A 404 page
+redirects any other path.
 """
 import html, pathlib, shutil
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 WEB, OUT = ROOT / "web", ROOT / "_redirects"
 TARGET = "https://horizonloop.com/products/crisp/"
+PAGES = ["", "benchmark/"]  # paths under TARGET that were HTML pages here
 
 STUB = """<!doctype html>
 <meta charset="utf-8">
@@ -32,17 +34,15 @@ def main():
     shutil.rmtree(OUT, ignore_errors=True)
     for src in WEB.rglob("*"):
         rel = src.relative_to(WEB)
-        if src.is_dir() or rel.name == "README.md" or rel.name.endswith(".src.html"):
-            continue
-        dst = OUT / rel
-        dst.parent.mkdir(parents=True, exist_ok=True)
-        if src.suffix == ".html":
-            path = "" if rel.name == "index.html" and rel.parent == pathlib.Path(".") else (
-                f"{rel.parent.as_posix()}/" if rel.name == "index.html" else rel.as_posix())
-            url = TARGET + path
-            dst.write_text(STUB.format(url=html.escape(url), js=repr(url).replace("'", '"')))
-        else:
+        if src.is_file() and rel.name != "README.md":
+            dst = OUT / rel
+            dst.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(src, dst)
+    for path in PAGES:
+        url = TARGET + path
+        dst = OUT / path / "index.html"
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        dst.write_text(STUB.format(url=html.escape(url), js=repr(url).replace("'", '"')))
     (OUT / "404.html").write_text(NOT_FOUND)
     print(f"{OUT.relative_to(ROOT)}: {sum(1 for p in OUT.rglob('*') if p.is_file())} files")
 

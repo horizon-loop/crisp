@@ -1,17 +1,17 @@
-# Site build
+# Site artifacts
 
-Everything under `web/` is static and deployed by `.github/workflows/pages.yml`.
+CRISP's web pages live in `horizon-loop/horizonloop.com` (`products/crisp/`). Its deploy checks out this repo and copies two artifacts: `site/data.json` (the benchmark page fetches it) and `web/crisp-skill.zip` (the skill download). It redeploys within the hour of a new commit on main.
 
 ```
 python3 bench/headtohead.py   # optional: direct pairings (Anthropic vs OpenAI, STE vs CRISP); needs the omp gateway
 python3 site/build_data.py    # shared/results + headtohead.json -> site/data.json
-python3 site/build.py         # web/benchmark/index.src.html + data.json -> web/benchmark/index.html
-python3 site/build_home.py    # web/index.src.html -> web/index.html
-python3 site/hero.py          # SKILL.md banner SVGs; embeds subset Geist, needs `pip install fonttools brotli`
+python3 site/hero.py          # SKILL.md banner SVGs (web/hero-*.svg); embeds subset Geist, needs `pip install fonttools brotli`
+python3 plugin/build.py       # web/crisp-skill.zip (and the standalone plugin in ../crisp-plugin)
+python3 site/redirects.py     # _redirects/: what crisp.horizonloop.com serves (redirects to horizonloop.com)
 ```
 
-Both pages share `web/style.css`, `web/fonts/`, and the traced logo (`web/logo.svg`, inlined as an SVG symbol by the build scripts). No framework, no npm.
+Commit `site/data.json` and `web/crisp-skill.zip` after rebuilding them; horizonloop.com copies the committed files.
 
 ## Social image
 
-`web/og-image.png` and `web/social-preview.png` are the 1280×640 CRISP card from HorizonLoop's product-family design (`horizon-loop/horizonloop.com`, `docs/design/products.design/crisp-social.html`); `web/github-banner.png` is the same card at 2×. The build scripts stamp the og image's content hash into the og:image URL, so link unfurlers re-fetch when it changes.
+`web/social-preview.png` is the 1280×640 CRISP card from HorizonLoop's product-family design (`horizon-loop/horizonloop.com`, `docs/design/products.design/crisp-social.html`); `web/github-banner.png` is the same card at 2×. The site's link-preview copy is horizonloop.com's `public/og/crisp.png`.

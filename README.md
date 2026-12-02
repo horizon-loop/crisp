@@ -89,8 +89,8 @@ Drop-in system prompts in `skills/crisp/prompts/`: `crisp.md` (80 words, inject 
 
 ### Maintaining
 
-`design/KERNEL.md` is the rule source of truth; `design/parts/*.md` are the sections; `python3 design/assemble.py` rebuilds `CRISP.md` and the skill's reference files. `site/hero.py` regenerates the README and SKILL.md banners; `site/build_data.py` then `site/build.py` rebuild the dashboard.
+`design/KERNEL.md` is the rule source of truth; `design/parts/*.md` are the sections; `python3 design/assemble.py` rebuilds `CRISP.md` and the skill's reference files. `site/hero.py` regenerates the SKILL.md banners; `site/build_data.py` rebuilds `site/data.json`, the benchmark data, and `plugin/build.py` rebuilds `web/crisp-skill.zip`. The web pages live in [horizon-loop/horizonloop.com](https://github.com/horizon-loop/horizonloop.com), which copies those two files on deploy (`site/README.md`).
 
 ## Third-party and provenance
 
-The website self-hosts Geist and Geist Mono (SIL OFL 1.1; licence in `third_party/fonts/`). `shared/` holds the benchmark fixtures, rubric, raw request logs, and both teams' results, including the second team's prompts and harness; provenance in `third_party/README.md`.
+The SKILL.md banners embed subsets of Geist and Geist Mono (SIL OFL 1.1; licence in `third_party/fonts/`). `shared/` holds the benchmark fixtures, rubric, raw request logs, and both teams' results, including the second team's prompts and harness; provenance in `third_party/README.md`.

@@ -1,5 +1,6 @@
-# The site itself is published by horizon-loop/horizonloop.com at horizonloop.com/products/crisp/ (it copies web/).
-# This repo's own Pages (crisp.horizonloop.com) serves redirects there, plus the non-HTML files so download links work.
+# CRISP's pages are designed and published by horizon-loop/horizonloop.com at horizonloop.com/products/crisp/; it pulls
+# this repo's artifacts (web/crisp-skill.zip, site/data.json). This repo's own Pages (crisp.horizonloop.com) serves
+# redirects there for / and /benchmark/, plus the files in web/ so old download and image links keep working.
 name: Publish redirects to horizonloop.com/products/crisp
 
 on:

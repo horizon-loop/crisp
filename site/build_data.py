@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build site/data.json from the result files. Rerun after new results; then `python3 site/build.py`."""
+"""Build site/data.json from the result files. Rerun after new results and commit it; horizonloop.com's benchmark page reads it."""
 import json, os, sys
 from collections import Counter
 
